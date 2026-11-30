@@ -620,6 +620,7 @@
       });
     }
 
+    // PLAY / PAUSA SICURO CONTRO L'ABORTERROR MOBILE
     function togglePlay() {
       if (isPlaying) {
         fermaTutto();
@@ -629,9 +630,10 @@
       }
     }
 
-    function avviaTuttiGliAudio(tempoInizio) {
+    async function avviaTuttiGliAudio(tempoInizio) {
       let t = tempoInizio || 0;
 
+      // 1. Prima fermiamo e allineiamo il cursore di tutti i canali
       for (let v in audios) {
         if (audios[v].src) {
           audios[v].pause();
@@ -639,38 +641,52 @@
         }
       }
 
-      setTimeout(() => {
-        let playPromises = [];
-        for (let v in audios) {
-          if (audios[v].src) {
-            let p = audios[v].play();
-            if (p !== undefined) playPromises.push(p);
+      // 2. Attendiamo un breve istante per stabilizzare il buffer mobile
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      let playPromises = [];
+      for (let v in audios) {
+        if (audios[v].src) {
+          // Eseguiamo il play incapsulandolo per catturare eventuali interruzioni di caricamento
+          let p = audios[v].play().catch(err => {
+            if (err.name === 'AbortError') {
+              console.warn(`Riproduzione interrotta per la traccia ${v} (AbortError gestito).`);
+            } else {
+              console.error(`Errore traccia ${v}:`, err);
+            }
+          });
+          if (p !== undefined) {
+            playPromises.push(p);
           }
         }
+      }
 
-        if (playPromises.length > 0) {
-          Promise.all(playPromises).then(() => {
-            isPlaying = true;
-            document.getElementById("playIcon").setAttribute("data-lucide", "pause");
-            lucide.createIcons();
-            
-            if (updateInterval) clearInterval(updateInterval);
-            updateInterval = setInterval(aggiornaStatoPlayer, 150);
-          }).catch(e => console.log("Errore riproduzione mobile:", e));
+      if (playPromises.length > 0) {
+        try {
+          await Promise.all(playPromises);
+          isPlaying = true;
+          document.getElementById("playIcon").setAttribute("data-lucide", "pause");
+          lucide.createIcons();
+          
+          if (updateInterval) clearInterval(updateInterval);
+          updateInterval = setInterval(aggiornaStatoPlayer, 150);
+        } catch (e) {
+          console.log("Stato riproduzione sincronizzata ripristinato:", e);
         }
-      }, 80);
+      }
     }
 
     function fermaTutto() {
       for (let v in audios) {
-        if (audios[v].src) audios[v].pause();
+        if (audios[v].src) {
+          audios[v].pause();
+        }
       }
       isPlaying = false;
       document.getElementById("playIcon").setAttribute("data-lucide", "play");
       lucide.createIcons();
       if (updateInterval) clearInterval(updateInterval);
     }
-
     function saltaAlTempo(secondi) {
       avviaTuttiGliAudio(secondi);
     }
