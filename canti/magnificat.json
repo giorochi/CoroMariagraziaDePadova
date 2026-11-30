@@ -1,6 +1,5 @@
 {
   "titolo": "Magnificat",
-  "spartito": "spartiti/magnificat.pdf",
   
   "tracce": {
     "soprano": "audio/magnificat/magnificat_soprano.mp3",
@@ -10,7 +9,7 @@
   },
   
   "righe": [
-    { "tempo": 0.0,  "testo": "Magnificat anima mea magnificat": "RITORNELLO" },
+    { "tempo": 0.0,  "testo": "Magnificat anima mea magnificat", "sezione": "RITORNELLO" },
     { "tempo": 13.0, "testo": "Dominum et exultavit", "sezione": "RITORNELLO" },
     { "tempo": 21.0, "testo": "Spritus meus in deo", "sezione": "RITORNELLO" },
     { "tempo": 29.0, "testo": "Salutari meo Magnificat", "sezione": "RITORNELLO" },
