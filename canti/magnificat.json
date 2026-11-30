@@ -21,7 +21,7 @@
     { "tempo": 70.5, "testo": "beatam me dicent", "sezione": "STROFA 1" },
     { "tempo": 75.0, "testo": "Omnes generationes", "sezione": "STROFA 1" },
     
-    { "tempo": 86.0,  "testo": "Magnificat anima mea magnificat": "RITORNELLO" },
+    { "tempo": 86.0,  "testo": "Magnificat anima mea magnificat", "sezione": "RITORNELLO" },
     { "tempo": 101.0, "testo": "Dominum et exultavit", "sezione": "RITORNELLO" },
     { "tempo": 109.0, "testo": "Spritus meus in deo", "sezione": "RITORNELLO" },
     { "tempo": 117.0, "testo": "Salutari meo Magnificat", "sezione": "RITORNELLO" },
@@ -32,7 +32,7 @@
     { "tempo": 154.0, "testo": "Et sanctum", "sezione": "STROFA 2" },
     { "tempo": 161.0, "testo": "nomen eius", "sezione": "STROFA 2" },
 
-    { "tempo": 168.0,  "testo": "Magnificat, magnificat (Magnificat anima mea magnificat)": "RITORNELLO" },
+    { "tempo": 168.0,  "testo": "Magnificat, magnificat (Magnificat anima mea magnificat)", "sezione": "RITORNELLO" },
     { "tempo": 181.0, "testo": "Et exsultavit (Dominum et exultavit)", "sezione": "RITORNELLO" },
     { "tempo": 189.0, "testo": "Spritus meus in deo (Spiritus meus in Deo)", "sezione": "RITORNELLO" },
     { "tempo": 197.0, "testo": "Magnificat (Salutari meo Magnificat Magnificat)", "sezione": "RITORNELLO" },
